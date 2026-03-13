@@ -1,0 +1,426 @@
+/* Ag Knowledge Hub – Cowag brand styling */
+
+:root {
+  --teal: #008C6E;
+  --teal-dark: #006B52;
+  --cream: #FCFAF2;
+  --cream-warm: #FAF8F0;
+  --cream-card: #FFFFFF;
+  --text: #333333;
+  --text-muted: #555555;
+  --border: #E8E4DC;
+  --border-focus: #008C6E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: var(--cream);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+#app {
+  max-width: 600px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 0 16px 24px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Main header with Cowag logo */
+.main-header {
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  z-index: 10;
+}
+
+.header-logo {
+  max-width: 180px;
+  height: auto;
+  display: block;
+}
+
+.main-header h1 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+/* Product view header */
+.product-header {
+  position: sticky;
+  top: 0;
+  background: var(--cream);
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  z-index: 10;
+}
+
+.product-header h2 {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+/* Search */
+#search {
+  width: 100%;
+  padding: 16px 20px;
+  font-size: 17px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--cream-card);
+  margin: 16px 0 12px 0;
+  transition: border-color 0.2s;
+}
+
+#search:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgba(0, 140, 110, 0.15);
+}
+
+/* Big clean buttons – base */
+.btn-large,
+.cat-btn,
+.btn-edit,
+.btn-save,
+.btn-cancel,
+.btn-add {
+  padding: 14px 24px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-large:active,
+.cat-btn:active,
+.btn-edit:active,
+.btn-save:active,
+.btn-cancel:active,
+.btn-add:active {
+  transform: scale(0.98);
+}
+
+/* Category bar */
+#category-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 12px 0 16px 0;
+  margin-bottom: 8px;
+}
+
+.cat-btn {
+  background: var(--cream-card);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.cat-btn:hover {
+  background: var(--cream-warm);
+  border-color: var(--teal-dark);
+  color: var(--teal-dark);
+}
+
+.cat-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #fff;
+}
+
+.cat-btn.active:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+  color: #fff;
+}
+
+/* Results & product cards */
+#results {
+  padding: 0 0 24px 0;
+  display: grid;
+  gap: 12px;
+}
+
+.product-card {
+  background: var(--cream-card);
+  padding: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid var(--border);
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.product-card:hover {
+  border-color: var(--teal);
+  box-shadow: 0 4px 12px rgba(0, 140, 110, 0.12);
+}
+
+.product-card strong {
+  display: block;
+  font-size: 1.05rem;
+  margin-bottom: 6px;
+}
+
+.product-card .code {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+.product-card .cat-tag,
+.product-card .supplier-tag {
+  display: inline-block;
+  font-size: 0.8rem;
+  padding: 4px 10px;
+  border-radius: 8px;
+  margin-right: 8px;
+  margin-top: 8px;
+}
+
+.product-card .cat-tag {
+  background: rgba(0, 140, 110, 0.12);
+  color: var(--teal-dark);
+}
+
+.product-card .supplier-tag {
+  background: rgba(0, 107, 82, 0.08);
+  color: var(--teal-dark);
+}
+
+#empty-state {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+/* Back button */
+#back-btn {
+  background: var(--cream-card);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+#back-btn:hover {
+  background: var(--cream-warm);
+  border-color: var(--teal);
+  color: var(--teal);
+}
+
+.product-header-actions {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+/* Edit / Save / Cancel buttons */
+.btn-edit {
+  background: var(--cream-card);
+  color: var(--teal);
+  border: 2px solid var(--teal);
+}
+
+.btn-edit:hover {
+  background: rgba(0, 140, 110, 0.1);
+}
+
+.btn-save {
+  background: var(--teal);
+  color: #fff;
+  border: 2px solid var(--teal);
+}
+
+.btn-save:hover {
+  background: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+.btn-cancel {
+  background: var(--cream-card);
+  color: var(--text-muted);
+  border: 2px solid var(--border);
+}
+
+.btn-cancel:hover {
+  background: var(--cream-warm);
+  color: var(--text);
+}
+
+.safety-statement-fixed {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  background: rgba(0, 140, 110, 0.08);
+  padding: 14px 16px;
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Product content */
+.product-content {
+  padding: 20px 16px;
+  background: var(--cream);
+}
+
+.product-meta p {
+  margin: 0 0 10px 0;
+}
+
+.product-section {
+  margin-top: 28px;
+}
+
+.product-section h3 {
+  font-size: 1.05rem;
+  margin: 0 0 12px 0;
+  color: var(--teal-dark);
+}
+
+#product-description {
+  margin: 0;
+}
+
+.qa-block {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.qa-block:last-child {
+  border-bottom: none;
+}
+
+.qa-block .question {
+  font-weight: 600;
+  margin: 0 0 10px 0;
+  color: var(--text);
+}
+
+.qa-block .answer {
+  margin: 0;
+  color: var(--text);
+}
+
+/* Edit form */
+.edit-form label {
+  display: block;
+  font-size: 1rem;
+  font-weight: 600;
+  margin: 16px 0 6px 0;
+  color: var(--text);
+}
+
+.edit-form label:first-child {
+  margin-top: 0;
+}
+
+.edit-form input,
+.edit-form textarea {
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-family: inherit;
+  background: var(--cream-card);
+}
+
+.edit-form input:focus,
+.edit-form textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+}
+
+.edit-form textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.edit-questions-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.btn-add {
+  background: var(--cream-card);
+  color: var(--teal);
+  border: 2px solid var(--teal);
+}
+
+.btn-add:hover {
+  background: rgba(0, 140, 110, 0.1);
+}
+
+#edit-questions-list {
+  margin-top: 16px;
+}
+
+.edit-qa-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+.edit-qa-row .edit-q {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+}
+
+.edit-qa-row .edit-a {
+  flex: 2;
+  min-height: 72px;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+}
+
+.btn-remove-qa {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  font-size: 1.3rem;
+  line-height: 1;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--cream-card);
+  color: var(--text-muted);
+  cursor: pointer;
+  margin-top: 4px;
+}
+
+.btn-remove-qa:hover {
+  background: #fee2e2;
+  color: #b91c1c;
+  border-color: #fecaca;
+}
